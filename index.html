@@ -3,347 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chikki House — Admin Panel</title>
+  <title>Namma Ouuru Vibe — Traditional South Indian Chikki & Sweets</title>
+  <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
-      --brown-dark: #3b1d0e;
-      --brown-main: #5c2e16;
-      --cream-bg: #faf7f4;
-      --card-bg: #ffffff;
-      --border: #e5dcd3;
-      --text-main: #24160e;
-      --text-muted: #6e5a4f;
+      --primary: #4a2511;
+      --accent: #c97b36;
+      --bg: #fdf8f3;
+      --card: #ffffff;
+      --text: #2b1810;
+      --muted: #6e584f;
+      --border: #e6d8cc;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--cream-bg); color: var(--text-main); }
-
-    /* Login Split Layout */
-    #login-view {
-      display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px;
-    }
-    .login-card {
-      display: grid; grid-template-columns: 1fr 1fr; max-width: 820px; width: 100%;
-      background: var(--card-bg); border-radius: 14px; overflow: hidden;
-      box-shadow: 0 12px 30px rgba(36, 22, 14, 0.1); border: 1px solid var(--border);
-    }
-    .brand-panel {
-      background: linear-gradient(145deg, var(--brown-dark), var(--brown-main));
-      color: #fff; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center;
-    }
-    .brand-panel h1 { margin: 0 0 12px; font-size: 28px; }
-    .brand-panel p { margin: 0; opacity: 0.9; line-height: 1.5; font-size: 14px; }
-    .login-form-box { padding: 40px 32px; }
-    .login-form-box h2 { margin: 0 0 20px; font-size: 22px; }
-
-    /* Inputs & Buttons */
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-    input {
-      width: 100%; padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 14px;
-    }
-    button {
-      background: var(--brown-main); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;
-    }
-    button:hover { background: var(--brown-dark); }
-    button.secondary { background: #eee6df; color: var(--text-main); }
-    button.danger { background: #b91c1c; padding: 6px 10px; font-size: 12px; }
-
-    /* Dashboard Layout */
-    #dashboard-view { display: none; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
     header {
+      background: var(--primary); color: #fff; padding: 1rem 2rem;
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
     }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .metric-card, .panel {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    header h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
+    .cart-btn {
+      background: var(--accent); color: #fff; border: none; padding: 0.5rem 1rem;
+      border-radius: 6px; font-weight: 600; cursor: pointer;
     }
-    .metric-card span { font-size: 13px; color: var(--text-muted); }
-    .metric-card strong { display: block; font-size: 26px; margin-top: 6px; color: var(--brown-dark); }
-    .panel { margin-bottom: 24px; }
-    .panel h3 { margin: 0 0 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
-    .form-grid input { margin-bottom: 0; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-weight: 600; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #f3ece6; }
-    .status-msg { font-size: 13px; margin-top: 10px; color: #b91c1c; }
-    .status-ok { color: #15803d; }
-
-    @media (max-width: 700px) {
-      .login-card { grid-template-columns: 1fr; }
+    .hero {
+      text-align: center; padding: 3.5rem 1.5rem;
+      background: linear-gradient(rgba(74, 37, 17, 0.82), rgba(74, 37, 17, 0.82)), url('./images/hero.png') center/cover;
+      color: #fff;
     }
+    .hero h2 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .hero p { max-width: 600px; margin: 0 auto; color: #f3e6dc; }
+    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .section-title { font-size: 1.6rem; color: var(--primary); margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .card img { width: 100%; height: 200px; object-fit: cover; background: #eee; }
+    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .badge {
+      display: inline-block; background: #f3e4d7; color: var(--primary);
+      font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 99px; width: fit-content; margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; }
+    .desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; flex: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .price { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .qty-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .qty-input { width: 55px; padding: 0.35rem; border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+    .add-btn {
+      background: var(--primary); color: #fff; border: none; padding: 0.5rem 0.9rem;
+      border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+    .add-btn:hover { background: #361a0c; }
+    .checkout-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; margin-top: 3rem; max-width: 650px; margin-left: auto; margin-right: auto;
+    }
+    .cart-summary {
+      background: var(--bg); padding: 1rem; border-radius: 8px;
+      margin-bottom: 1.5rem; border: 1px solid var(--border);
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.4rem 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .remove-btn {
+      background: none; border: none; color: #b91c1c; cursor: pointer;
+      font-size: 0.85rem; margin-left: 0.75rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.65rem; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.95rem;
+    }
+    .pay-btn {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: 0.9rem; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    }
+    .pay-btn:hover { background: #b26827; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; margin-top: 3rem; }
   </style>
 </head>
 <body>
 
-  <!-- 1. ADMIN LOGIN -->
-  <section id="login-view">
-    <div class="login-card">
-      <div class="brand-panel">
-        <h1>Chikki House</h1>
-        <p>Storefront & Order Management Portal. Restricted to authorized admin access only.</p>
-      </div>
-      <div class="login-form-box">
-        <h2>Admin Sign In</h2>
-        <form id="login-form">
-          <label for="admin-email">Admin Email</label>
-          <input type="email" id="admin-email" placeholder="chikkihouse527@gmail.com" required />
+  <header>
+    <h1>Namma Ouuru Vibe</h1>
+    <button class="cart-btn" onclick="document.getElementById('checkout-section').scrollIntoView({behavior: 'smooth'})">
+      Cart (<span id="cart-count">0</span>) • ₹<span id="header-total">0</span>
+    </button>
+  </header>
 
-          <label for="admin-password">Password</label>
-          <input type="password" id="admin-password" placeholder="Enter your password" required />
-
-          <button type="submit" style="width: 100%;">Secure Login</button>
-          <p id="login-status" class="status-msg"></p>
-        </form>
-      </div>
-    </div>
+  <section class="hero">
+    <h2>Authentic Handcrafted Chikki &amp; Traditional Sweets</h2>
+    <p>Small-batch peanut, sesame, cashew, and almond brittles slow-simmered with pure palm jaggery (karupatti) and cow ghee.</p>
   </section>
 
-  <!-- 2. ADMIN DASHBOARD -->
-  <section id="dashboard-view">
-    <header>
-      <div>
-        <h2 style="margin:0;">Chikki House Admin</h2>
-        <small id="signed-in-as" style="color:var(--text-muted);"></small>
+  <main class="container">
+    <h2 class="section-title">Our Signature Collection</h2>
+    <div class="grid" id="product-grid"></div>
+
+    <section class="checkout-box" id="checkout-section">
+      <h2 class="section-title">Your Cart &amp; Checkout</h2>
+      <div class="cart-summary" id="cart-items">
+        <p style="color: var(--muted);">Your cart is empty. Add items above to order.</p>
       </div>
-      <button id="logout-btn" class="secondary" type="button">Sign Out</button>
-    </header>
+      <p style="font-weight: 700; font-size: 1.15rem; margin-bottom: 1.25rem; text-align: right;">
+        Total Payable: ₹<span id="checkout-total">0</span>
+      </p>
 
-    <!-- Metrics -->
-    <div class="metrics">
-      <div class="metric-card"><span>Total Products</span><strong id="metric-products">0</strong></div>
-      <div class="metric-card"><span>Total Leads / Orders</span><strong id="metric-orders">0</strong></div>
-      <div class="metric-card"><span>Total Revenue</span><strong id="metric-revenue">₹0</strong></div>
-    </div>
-
-    <!-- Add Product -->
-    <div class="panel">
-      <h3>Add New Product</h3>
-      <form id="product-form" class="form-grid">
-        <div>
-          <label for="title">Product Name</label>
-          <input type="text" id="title" placeholder="Classic Peanut Chikki" required />
+      <form id="lead-form">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name" />
         </div>
-        <div>
-          <label for="category">Category</label>
-          <input type="text" id="category" placeholder="Peanut / Sesame" />
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" />
         </div>
-        <div>
-          <label for="price">Price (₹)</label>
-          <input type="number" id="price" min="0" step="0.01" placeholder="120" required />
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile number" />
         </div>
-        <div>
-          <label for="stock">Stock Qty</label>
-          <input type="number" id="stock" min="0" placeholder="50" required />
+        <div class="form-group">
+          <label for="address">Delivery Address *</label>
+          <textarea id="address" name="address" rows="2" required placeholder="Street, City, State, PIN Code"></textarea>
         </div>
-        <button type="submit">Add Product</button>
+        <button type="submit" class="pay-btn">Pay Now with Razorpay</button>
       </form>
-      <p id="product-status" class="status-msg status-ok"></p>
-    </div>
+    </section>
+  </main>
 
-    <!-- Product Management Table -->
-    <div class="panel">
-      <h3>Products</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="products-tbody"></tbody>
-      </table>
-    </div>
-
-    <!-- Customer Orders / Form Responses (replaces Google Sheet 'Responses') -->
-    <div class="panel">
-      <h3>Customer Orders & Responses</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Timestamp</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Amount</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="orders-tbody"></tbody>
-      </table>
-    </div>
-  </section>
+  <footer>
+    &copy; 2026 Namma Ouuru Vibe. All rights reserved.
+  </footer>
 
   <script type="module">
     import { supabase } from './client.js';
 
-    const ALLOWED_ADMIN_EMAIL = 'chikkihouse527@gmail.com';
+    const RAZORPAY_KEY_ID = 'rzp_live_U8qPMKCkojIIur';
 
-    const loginView = document.getElementById('login-view');
-    const dashboardView = document.getElementById('dashboard-view');
-    const loginForm = document.getElementById('login-form');
-    const loginStatus = document.getElementById('login-status');
-    const logoutBtn = document.getElementById('logout-btn');
-    const productForm = document.getElementById('product-form');
-    const productStatus = document.getElementById('product-status');
+    // Testing switch: set to 1 to charge Rs 1 regardless of the cart.
+    // Leave as null for live orders (charges the cart total).
+    const TEST_AMOUNT_RUPEES = null;
 
-    function isAuthorizedAdmin(session) {
-      return Boolean(
-        session?.user?.email &&
-        session.user.email.toLowerCase() === ALLOWED_ADMIN_EMAIL
-      );
-    }
-
-    async function loadDashboardData() {
-      // Fetch products
-      const { data: products, error: prodErr } = await supabase
-        .from('products')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (!prodErr && products) {
-        document.getElementById('metric-products').textContent = products.length;
-        document.getElementById('products-tbody').innerHTML = products.length
-          ? products.map(p => `
-              <tr>
-                <td><strong>${p.title}</strong></td>
-                <td>${p.category || '-'}</td>
-                <td>₹${p.price}</td>
-                <td>${p.stock}</td>
-                <td><span class="badge">${p.is_active ? 'Active' : 'Hidden'}</span></td>
-                <td><button class="danger" data-delete-id="${p.id}">Delete</button></td>
-              </tr>
-            `).join('')
-          : '<tr><td colspan="6">No products yet. Add your first product above.</td></tr>';
+    const CHIKKI_PRODUCTS = [
+      {
+        id: 'chk-kadalai-250',
+        title: 'Suvaiyana Kadalai Mittai',
+        subtitle: 'Karupatti matrum varutha nilakkadalaiyil seiyappattadhu.',
+        description: 'Handcrafted small-batch peanut brittle made with slow-simmered palm jaggery (karupatti) and crunchy roasted country peanuts (250g).',
+        price: 140,
+        badge: 'Fresh Batch',
+        image: './images/kadalai-mittai.png'
+      },
+      {
+        id: 'chk-ellu-250',
+        title: 'Black Sesame Ellu Mittai',
+        subtitle: 'Roasted black sesame seeds folded into pure jaggery.',
+        description: 'Nutty, aromatic black sesame brittle balanced with traditional jaggery for an everyday crunch (250g).',
+        price: 165,
+        badge: 'Traditional',
+        image: './images/category-sweets.png'
+      },
+      {
+        id: 'chk-cashew-250',
+        title: 'Royal Cashew Chikki',
+        subtitle: 'Whole roasted cashews glazed in golden jaggery.',
+        description: 'Generous whole cashews roasted to a golden snap and coated in rich jaggery (250g).',
+        price: 320,
+        badge: 'Bestseller',
+        image: './images/hero.png'
+      },
+      {
+        id: 'chk-badam-250',
+        title: 'Toasted Badam Chikki',
+        subtitle: 'Crunchy almonds caramelized with pure jaggery.',
+        description: 'Crisp roasted almonds paired with caramelized jaggery for a clean, satisfying bite (250g).',
+        price: 295,
+        badge: 'Rich & Crunchy',
+        image: './images/category-sweets.png'
+      },
+      {
+        id: 'chk-gift-box',
+        title: 'Festive Assorted Chikki Hamper',
+        subtitle: 'Curated tasting box of 4 signature brittles.',
+        description: 'Ideal for family visits and festive gifting—includes Kadalai, Ellu, Cashew, and Badam Chikki (1kg).',
+        price: 590,
+        badge: 'Gift Box',
+        image: './images/hero.png'
       }
+    ];
 
-      // Fetch orders / form submissions (replaces Google Sheet Responses tab)
-      const { data: orders, error: ordErr } = await supabase
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
+    let cart = [];
 
-      if (!ordErr && orders) {
-        document.getElementById('metric-orders').textContent = orders.length;
-        const revenue = orders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
-        document.getElementById('metric-revenue').textContent = '₹' + revenue.toFixed(2);
+    const grid = document.getElementById('product-grid');
+    CHIKKI_PRODUCTS.forEach((product) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.title}" />
+        <div class="card-body">
+          <span class="badge">${product.badge}</span>
+          <h3>${product.title}</h3>
+          <div class="subtitle">${product.subtitle}</div>
+          <p class="desc">${product.description}</p>
+          <div class="price-row">
+            <span class="price">₹${product.price}</span>
+            <div class="qty-controls">
+              <input type="number" id="qty-${product.id}" class="qty-input" min="1" max="50" value="1" />
+              <button type="button" class="add-btn" data-id="${product.id}">Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
 
-        document.getElementById('orders-tbody').innerHTML = orders.length
-          ? orders.map(o => `
-              <tr>
-                <td>${new Date(o.created_at).toLocaleString()}</td>
-                <td>${o.customer_name}</td>
-                <td>${o.email}</td>
-                <td>${o.phone || '-'}</td>
-                <td>₹${o.total_amount}</td>
-                <td><span class="badge">${o.payment_status || o.status}</span></td>
-              </tr>
-            `).join('')
-          : '<tr><td colspan="6">No customer submissions yet.</td></tr>';
-      }
-    }
+    grid.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('add-btn')) return;
+      const id = e.target.dataset.id;
+      const product = CHIKKI_PRODUCTS.find((p) => p.id === id);
+      const qtyInput = document.getElementById(`qty-${id}`);
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
 
-    async function syncSession() {
-      const { data: { session } } = await supabase.auth.getSession();
-
-      if (session && !isAuthorizedAdmin(session)) {
-        await supabase.auth.signOut();
-        loginView.style.display = 'flex';
-        dashboardView.style.display = 'none';
-        loginStatus.textContent = 'Access denied: only chikkihouse527@gmail.com is allowed.';
-        return;
-      }
-
-      if (isAuthorizedAdmin(session)) {
-        loginView.style.display = 'none';
-        dashboardView.style.display = 'block';
-        document.getElementById('signed-in-as').textContent = 'Signed in as ' + session.user.email;
-        await loadDashboardData();
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += qty;
       } else {
-        loginView.style.display = 'flex';
-        dashboardView.style.display = 'none';
+        cart.push({ ...product, qty });
       }
+      qtyInput.value = '1';
+      renderCart();
+    });
+
+    function renderCart() {
+      const cartContainer = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const headerTotalEl = document.getElementById('header-total');
+      const checkoutTotalEl = document.getElementById('checkout-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      headerTotalEl.textContent = totalAmount;
+      checkoutTotalEl.textContent = totalAmount;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p style="color: var(--muted);">Your cart is empty. Add items above to order.</p>';
+        return;
+      }
+
+      cartContainer.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="cart-item">
+            <span><strong>${item.title}</strong> × ${item.qty}</span>
+            <span>
+              ₹${item.price * item.qty}
+              <button type="button" class="remove-btn" data-index="${index}">Remove</button>
+            </span>
+          </div>
+        `
+        )
+        .join('');
     }
 
-    // Handle Login
-    loginForm.addEventListener('submit', async (e) => {
+    document.getElementById('cart-items').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('remove-btn')) return;
+      const idx = parseInt(e.target.dataset.index, 10);
+      cart.splice(idx, 1);
+      renderCart();
+    });
+
+    const form = document.getElementById('lead-form');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      loginStatus.textContent = 'Signing in...';
 
-      const email = document.getElementById('admin-email').value.trim();
-      const password = document.getElementById('admin-password').value;
-
-      if (email.toLowerCase() !== ALLOWED_ADMIN_EMAIL) {
-        loginStatus.textContent = 'Access denied: only chikkihouse527@gmail.com can log in.';
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (totalAmount <= 0) {
+        alert('Please add at least one product to your cart before paying.');
         return;
       }
 
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-
-      if (error) {
-        loginStatus.textContent = 'Login failed: ' + error.message;
+      if (!window.Razorpay) {
+        alert('Razorpay Checkout script did not load. Check <head>.');
         return;
       }
 
-      if (!isAuthorizedAdmin({ user: data.user })) {
-        await supabase.auth.signOut();
-        loginStatus.textContent = 'Access denied: unauthorized account.';
-        return;
-      }
+      const chargeRupees = TEST_AMOUNT_RUPEES ?? totalAmount;
+      const payBtn = form.querySelector('.pay-btn');
+      const idleLabel = payBtn.textContent;
+      const resetBtn = () => { payBtn.disabled = false; payBtn.textContent = idleLabel; };
+      payBtn.disabled = true;
+      payBtn.textContent = 'Opening payment...';
 
-      loginStatus.textContent = '';
-      await syncSession();
+      const customer_name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: chargeRupees * 100, // paise
+        currency: 'INR',
+        name: 'Namma Ouuru Vibe',
+        description: 'Traditional Sweets Order',
+        prefill: {
+          name: customer_name,
+          email: email,
+          contact: phone
+        },
+        handler: async function (response) {
+          const { error } = await supabase.from('orders').insert([
+            {
+              customer_name,
+              email,
+              phone,
+              total_amount: chargeRupees,
+              status: 'paid',
+              payment_id: response.razorpay_payment_id,
+              payment_status: 'paid'
+            }
+          ]);
+
+          if (error) {
+            resetBtn();
+            alert('Payment succeeded (ID: ' + response.razorpay_payment_id + '), but saving order failed: ' + error.message);
+            return;
+          }
+
+          cart = [];
+          renderCart();
+          form.reset();
+          resetBtn();
+          alert('Payment successful! Order saved to Namma Ouuru Vibe.');
+        },
+        modal: { ondismiss: resetBtn },
+        theme: {
+          color: '#4a2511'
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', (r) => {
+        resetBtn();
+        alert('Payment failed: ' + ((r && r.error && r.error.description) || 'please try again.'));
+      });
+      rzp.open();
     });
-
-    // Handle Logout
-    logoutBtn.addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      await syncSession();
-    });
-
-    // Handle Add Product
-    productForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      productStatus.textContent = 'Saving...';
-
-      const { error } = await supabase.from('products').insert([{
-        title: document.getElementById('title').value.trim(),
-        category: document.getElementById('category').value.trim() || null,
-        price: Number(document.getElementById('price').value),
-        stock: Number(document.getElementById('stock').value),
-        is_active: true
-      }]);
-
-      if (error) {
-        productStatus.style.color = '#b91c1c';
-        productStatus.textContent = 'Error: ' + error.message;
-        return;
-      }
-
-      productForm.reset();
-      productStatus.style.color = '#15803d';
-      productStatus.textContent = 'Product saved and live on storefront!';
-      await loadDashboardData();
-    });
-
-    // Handle Delete Product
-    document.getElementById('products-tbody').addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-delete-id]');
-      if (!btn) return;
-      const id = btn.getAttribute('data-delete-id');
-      await supabase.from('products').delete().eq('id', id);
-      await loadDashboardData();
-    });
-
-    syncSession();
   </script>
 </body>
 </html>
